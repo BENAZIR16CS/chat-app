@@ -35,4 +35,4 @@ A chat app that acts as a career guidance counselor. It helps students choose ca
 5. Open http://localhost:3000
 
 ## Live Link
-Coming soon
+(https://chat-app-nine-delta-89.vercel.app/)
