@@ -82,12 +82,13 @@ messages.push({ role: "user", content: prompt });
   res.redirect("/");
 })
 
-function runApp() {
-    app.listen(3000, ()=>console.log("Server is running at: http://localhost:3000"));
+mongoose.connect(process.env.MONGO_URI)
+  .then(() => console.log("connected to the database."))
+  .catch((e) => console.error(`Error while connection to the database.\nError: ${e}`));
+
+// run the server locally only (Vercel handles this itself)
+if (!process.env.VERCEL) {
+  app.listen(3000, () => console.log("Server is running at: http://localhost:3000"));
 }
 
-
-mongoose.connect(process.env.MONGO_URI).then(()=>{
-    console.log("connected to the database.");
-    runApp();
-}).catch((e)=>console.error(`Error while connection to the database.\nError: ${e}`));
+export default app;
