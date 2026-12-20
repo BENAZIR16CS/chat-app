@@ -61,7 +61,8 @@ app.post("/new", async (req, res) => {
   const allowedModels = ["gemini-3.5-flash-lite", "gemini-3.5-flash"];
   const selectedModel = allowedModels.includes(req.body.model) ? req.body.model : allowedModels[0];
 
- const previousChats = await Chat.find().sort({ createdAt: 1 });
+ const recentChats = await Chat.find().sort({ createdAt: -1 }).limit(10);
+ const previousChats = recentChats.reverse();
  const messages = [];
  previousChats.forEach((chat) => {
   messages.push({ role: "user", content: chat.user_prompt });
